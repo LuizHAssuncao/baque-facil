@@ -1,5 +1,5 @@
 ---
-title: "Parada + Arrasto"
+title: "Baque de Parada"
 slug: "combo_parada_arrasto"
 tempo: 100
 subdivision: 16

@@ -34,7 +34,7 @@ for (const locale of ["en-CA", "pt-BR"] as const) {
         "1 - Marcação",
         "2 - Imalê",
         "3 - Martelo",
-        "4 - Baque de Parada",
+        "4 - Parada de Quatro",
         "5 - Trovão",
         "7 - Arrasto",
         "# - Afoxé",
@@ -47,9 +47,9 @@ for (const locale of ["en-CA", "pt-BR"] as const) {
       expect(await sequences.count()).toBeGreaterThan(0);
       for (const sequence of await sequences.all()) await expect(sequence).toBeVisible();
       await expect(sequences.locator("strong")).toHaveText([
+        "Baque de Parada",
         "Flying four",
         "Martelo break",
-        "Parada + Arrasto",
         "Three Crossed Break",
       ]);
       await expect(page.locator(".home-page > .home-section h2")).toHaveText([

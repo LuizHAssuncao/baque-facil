@@ -1,5 +1,5 @@
 ---
-title: "4 - Baque de Parada"
+title: "4 - Parada de Quatro"
 slug: "parada"
 tempo: 100
 subdivision: 16

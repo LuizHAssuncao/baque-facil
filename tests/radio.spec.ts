@@ -49,7 +49,7 @@ for (const regularSlugs of [["marcacao"], ["marcacao", "imale"]]) {
     const title = page.locator(".radio-now h2");
     const next = page.locator(".radio-next strong");
     const firstTitle = await title.innerText();
-    const sequenceTitles = new Set(["Flying four", "Martelo break", "Parada + Arrasto", "Three Crossed Break"]);
+    const sequenceTitles = new Set(["Flying four", "Martelo break", "Baque de Parada", "Three Crossed Break"]);
     const regularTitles = regularSlugs.map((slug) => slug === "marcacao" ? "1 - Marcação" : "2 - Imalê");
     const visited = new Set<string>();
     let wrapped = false;
@@ -84,7 +84,7 @@ for (const regularSlugs of [["marcacao"], ["marcacao", "imale"]]) {
     await expect(page.locator('.radio-cue[data-phase="count-in"]')).toHaveCount(0);
     if (!sequenceTitles.has(await title.innerText())) {
       await page.getByRole("button", { name: "Skip", exact: true }).click();
-      await expect(title).toHaveText(/Flying four|Martelo break|Parada \+ Arrasto|Three Crossed Break/);
+      await expect(title).toHaveText(/Flying four|Martelo break|Baque de Parada|Three Crossed Break/);
     }
     const source = await audio.getAttribute("src");
     await page.getByRole("button", { name: "Shuffle again", exact: true }).click();
@@ -393,7 +393,7 @@ test("preferences, optional sequences, and keyboard controls work without autopl
   page,
 }) => {
   const audio = await openRadio(page);
-  const sequence = page.getByRole("checkbox", { name: "Parada + Arrasto Sequence", exact: true });
+  const sequence = page.getByRole("checkbox", { name: "Baque de Parada Sequence", exact: true });
   await expect(sequence).toBeVisible();
   await expect(sequence).not.toBeChecked();
   await sequence.check();
@@ -403,15 +403,15 @@ test("preferences, optional sequences, and keyboard controls work without autopl
     "1 - Marcação",
     "2 - Imalê",
     "3 - Martelo",
-    "4 - Baque de Parada",
+    "4 - Parada de Quatro",
     "5 - Trovão",
     "7 - Arrasto",
     "# - Afoxé",
   ]);
   await expect(page.getByRole("group", { name: "Sequences in the recording", exact: true }).locator("strong")).toHaveText([
+    "Baque de Parada",
     "Flying four",
     "Martelo break",
-    "Parada + Arrasto",
     "Three Crossed Break",
   ]);
   await sequence.uncheck();
@@ -459,7 +459,7 @@ test("all options keep their names and gestures while a single sequence is chose
     await expect(choice.getByRole("img")).toHaveAttribute("alt", /.+/);
     await expect.poll(() => choice.getByRole("img").evaluate((image: HTMLImageElement) => image.naturalWidth)).toBeGreaterThan(0);
   }
-  const sequence = page.getByRole("checkbox", { name: "Parada + Arrasto Sequence", exact: true });
+  const sequence = page.getByRole("checkbox", { name: "Baque de Parada Sequence", exact: true });
   const sequenceCard = choices.filter({ has: sequence });
   await expect(sequenceCard.getByRole("img")).toHaveAttribute("src", "/hand-signals/combo_parada_arrasto.png");
   await expect(choices.filter({ hasText: "Martelo break" }).getByRole("img")).toHaveAttribute("src", "/hand-signals/martelo-break.webp");
@@ -487,10 +487,10 @@ test("all options keep their names and gestures while a single sequence is chose
   await expect(page.getByRole("button", { name: "Skip", exact: true })).toBeDisabled();
   await expect(page.locator(".radio-now h2")).toHaveText("Rhythm names hidden");
   await expect(page.locator(".radio-pattern")).toHaveCount(0);
-  await expect(sequenceCard.locator("strong")).toHaveText("Parada + Arrasto");
+  await expect(sequenceCard.locator("strong")).toHaveText("Baque de Parada");
   await expect(sequenceCard.getByRole("img")).toBeVisible();
   await names.check();
-  await expect(page.locator(".radio-now h2")).toHaveText("Parada + Arrasto");
+  await expect(page.locator(".radio-now h2")).toHaveText("Baque de Parada");
   await expect(audio).toHaveAttribute("src", source!);
   await names.uncheck();
   await page.getByRole("button", { name: "Pause", exact: true }).click();

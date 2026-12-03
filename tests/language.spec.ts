@@ -353,7 +353,7 @@ test("all main pages render Portuguese without errors or horizontal overflow", a
     ["/compose/", "Meu ritmo"],
     ["/compose/marcacao/", "1 - Marcação"],
     ["/compose/combo-transition/", "Transição"],
-    ["/rhythms/combo_parada_arrasto/", "Parada + Arrasto"],
+    ["/rhythms/combo_parada_arrasto/", "Baque de Parada"],
     ["/rhythms/combo-transition/", "Transição"],
     ["/help/ios-audio/", "Não está ouvindo o som?"],
     ["/diagnostics/background-audio/", "Teste de áudio em segundo plano"],

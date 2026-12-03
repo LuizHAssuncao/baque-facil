@@ -98,9 +98,9 @@ test("radio translates existing errors and selection states when the language ch
   await expect(page.locator('.radio-error[role="status"]')).toHaveText("Select at least one rhythm to prepare a mix.");
   await expect(page.locator(".radio-section-heading")).toContainText("0 rhythms selected");
   await expect(page.getByRole("heading", { name: "Choose your sequences", exact: true })).toBeVisible();
-  await page.getByRole("checkbox", { name: "Parada + Arrasto Sequence", exact: true }).check();
-  await expect(page.locator(".radio-rhythm-choice").filter({ hasText: "Parada + Arrasto" }).getByRole("img")).toHaveAttribute("alt", /.+/);
-  await expect(page.getByRole("checkbox", { name: "Parada + Arrasto Sequence" })).toBeChecked();
+  await page.getByRole("checkbox", { name: "Baque de Parada Sequence", exact: true }).check();
+  await expect(page.locator(".radio-rhythm-choice").filter({ hasText: "Baque de Parada" }).getByRole("img")).toHaveAttribute("alt", /.+/);
+  await expect(page.getByRole("checkbox", { name: "Baque de Parada Sequence" })).toBeChecked();
   await expect(page.getByRole("checkbox", { name: /Entrada/ })).toHaveCount(0);
   await expect(page.getByRole("checkbox", { name: "Transition Sequence", exact: true })).toHaveCount(0);
   await expect(page.locator(".radio-footnote").first()).toContainText("Sequences play once per turn.");
@@ -110,7 +110,7 @@ test("radio translates existing errors and selection states when the language ch
   await expect(page.getByRole("button", { name: "Limpar seleção", exact: true })).toBeVisible();
   await expect(page.getByRole("group", { name: "Sequências da gravação", exact: true })).toBeVisible();
   await expect(page.locator(".radio-rhythm-choice").filter({ hasText: "Martelo break" }).getByRole("img")).toHaveAttribute("alt", "Um punho fechado se move para cima e para baixo.");
-  await expect(page.getByRole("checkbox", { name: "Parada + Arrasto Sequência" })).toBeChecked();
+  await expect(page.getByRole("checkbox", { name: "Baque de Parada Sequência" })).toBeChecked();
   await expect(page.getByRole("checkbox", { name: /Entrada/ })).toHaveCount(0);
   await expect(page.getByRole("checkbox", { name: "Transição Sequência", exact: true })).toHaveCount(0);
   await expect(page.locator(".radio-footnote").first()).toContainText("As sequências tocam uma vez por rodada.");
