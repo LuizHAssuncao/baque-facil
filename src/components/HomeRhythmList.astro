@@ -1,0 +1,55 @@
+---
+import type { CollectionEntry } from "astro:content";
+import { ChevronRight } from "lucide-react";
+
+interface Props {
+  rhythms: CollectionEntry<"rhythms">[];
+}
+
+const { rhythms } = Astro.props;
+---
+
+<div class="rhythm-list">
+  {
+    rhythms.map(({ slug, data: { title, gesture } }) => (
+      <a
+        class="rhythm-link"
+        href={`/rhythms/${slug}/`}
+        aria-labelledby={`title-${slug}`}
+        aria-describedby={gesture && `signal-${slug}`}
+      >
+        <strong id={`title-${slug}`} data-i18n-text={JSON.stringify(title)}>{title}</strong>
+        {gesture && (
+          <img
+            id={`signal-${slug}`}
+            class="rhythm-link-gesture"
+            src={gesture.src}
+            alt={gesture.description["en-CA"]}
+            data-gesture-description={JSON.stringify(gesture.description)}
+            width="64"
+            height="64"
+            loading="lazy"
+            decoding="async"
+          />
+        )}
+        <ChevronRight size={16} aria-hidden="true" />
+      </a>
+    ))
+  }
+</div>
+
+<script>
+  import type { Locale } from "../lib/i18n/messages";
+  import { getLocale, subscribeLocale } from "../lib/i18n/preference";
+
+  const gestures = document.querySelectorAll<HTMLImageElement>(".rhythm-link-gesture");
+  const updateDescriptions = () => {
+    const locale = getLocale();
+    gestures.forEach((image) => {
+      const description = JSON.parse(image.dataset.gestureDescription!) as Record<Locale, string>;
+      image.alt = description[locale];
+    });
+  };
+  updateDescriptions();
+  subscribeLocale(updateDescriptions);
+</script>

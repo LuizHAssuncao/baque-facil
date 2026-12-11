@@ -96,6 +96,26 @@ for (const locale of ["en-CA", "pt-BR"] as const) {
       await expect(rhythmNavigation.last().locator("strong")).toHaveText("# - Afoxé");
     });
 
+    test("rhythm and sequence tiles show each lesson's gesture in place of the difficulty", async ({ page }) => {
+      const links = page.locator(".rhythm-link");
+      await expect(links.filter({ hasText: /beginner|intermediate|iniciante|intermediário/i })).toHaveCount(0);
+      const signals = links.locator("img");
+      await expect(signals).toHaveCount(11);
+      await expect(page.getByRole("region", { name: labels.calls }).locator("img")).toHaveCount(0);
+      await expect(page.getByRole("link", { name: "1 - Marcação", exact: true }).locator("img"))
+        .toHaveAttribute("src", "/hand-signals/marcacao.png");
+      for (const signal of await signals.all()) {
+        await expect(signal).toBeVisible();
+        await expect(signal).toHaveCSS("object-fit", "contain");
+        await expect.poll(() => signal.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
+      }
+
+      const animation = page.getByRole("link", { name: "Flying four", exact: true }).locator("img");
+      await expect(animation).toHaveAttribute("src", "/hand-signals/flying-four.webp");
+      await animation.click();
+      await expect(page.getByRole("heading", { name: "Flying four", level: 1 })).toBeVisible();
+    });
+
     test("keyboard shortcuts reach their sections without hiding focus behind navigation", async ({ page }) => {
       const jump = page.getByRole("link", { name: labels.jump });
       await jump.focus();

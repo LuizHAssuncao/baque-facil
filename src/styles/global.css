@@ -614,22 +614,19 @@ p {
 
 .rhythm-list {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0.5rem;
 }
 
 .rhythm-link {
-  container: rhythm-card / inline-size;
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto auto;
-  min-height: 4.75rem;
+  min-height: 4.25rem;
   align-items: center;
   gap: 0.65rem;
-  padding: 0.75rem;
+  padding: 0.25rem 0.75rem;
   border: 1px solid rgb(221 207 187 / 0.92);
   border-radius: var(--radius-md);
-  background:
-    linear-gradient(135deg, var(--paper-strong), var(--paper-soft));
+  background: var(--paper-strong);
   box-shadow: var(--shadow-sm);
   color: inherit;
   text-decoration: none;
@@ -653,36 +650,43 @@ p {
   overflow-wrap: anywhere;
 }
 
-.rhythm-link > span {
-  width: fit-content;
-  max-width: 100%;
-  padding: 0.2rem 0.45rem;
-  border: 1px solid rgb(13 93 89 / 0.12);
-  border-radius: 999px;
-  background: rgb(13 93 89 / 0.1);
-  color: var(--muted-strong);
-  font-size: 0.75rem;
-  font-weight: 600;
-  text-transform: capitalize;
+.rhythm-link-gesture {
+  width: clamp(56px, 8vw, 64px);
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: contain;
 }
 
 .rhythm-link > svg {
+  grid-column: -2;
   color: var(--teal);
 }
 
-/* Let text size, as well as viewport width, determine when metadata needs a row. */
-@container rhythm-card (max-width: 16rem) {
-  .rhythm-link > strong {
-    grid-column: 1 / 3;
+/* Let larger text reduce the column count before titles get squeezed. */
+@container homepage (min-width: 31.5rem) {
+  .rhythm-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .rhythm-link > span {
-    grid-column: 1 / 3;
-    grid-row: 2;
+  .rhythm-link {
+    min-height: 4.75rem;
+  }
+}
+
+@container homepage (min-width: 44rem) {
+  .rhythm-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@container homepage (max-width: 12rem) {
+  .rhythm-link {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0.25rem;
+    padding: 0.5rem;
   }
 
   .rhythm-link > svg {
-    grid-column: 3;
     grid-row: 1 / 3;
   }
 }
@@ -2471,10 +2475,6 @@ kbd {
     min-height: 15rem;
     padding: 2rem;
   }
-
-  .rhythm-list {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
 }
 
 @media (max-width: 760px) {
@@ -2604,14 +2604,6 @@ kbd {
 @media (max-width: 520px) {
   h1 {
     font-size: 2.35rem;
-  }
-
-  .rhythm-list {
-    grid-template-columns: 1fr;
-  }
-
-  .rhythm-link {
-    min-height: 4.25rem;
   }
 
   .home-navigation a {
